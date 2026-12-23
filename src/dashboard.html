@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f8">
+    <title data-i18n="app.title"></title>
+    <link rel="stylesheet" href="dashboard.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Smart History Shelf" data-i18n-aria-label="app.homeAria">
+          <img class="brand-mark" src="icons/icon-48.png" alt="">
+          <span>
+            <strong>Smart History Shelf</strong>
+            <small data-i18n="app.subtitle"></small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <button id="open-cleanup-dialog" class="topbar-action" type="button" data-i18n="nav.quickCleanup"></button>
+          <button id="open-blacklist-dialog" class="topbar-action" type="button">
+            <span data-i18n="nav.cleanupList"></span> <span id="blacklist-count" class="action-count">0</span>
+          </button>
+          <label class="language-switch select-wrap">
+            <span class="sr-only" data-i18n="common.language"></span>
+            <select id="language-select" aria-label="Language" data-i18n-aria-label="common.language">
+              <option value="zh-CN" data-i18n="language.zh"></option>
+              <option value="en" data-i18n="language.en"></option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">SMART HISTORY SHELF · YOUR BROWSING, ORGANIZED</p>
+          <h1 data-i18n="intro.tagline"></h1>
+          <p class="intro-copy" data-i18n="intro.description"></p>
+        </div>
+        <div class="summary" aria-live="polite">
+          <div class="summary-item" data-i18n-title="summary.visitsHint">
+            <strong id="visit-count">—</strong><span data-i18n="summary.visits"></span>
+          </div>
+          <span class="summary-separator" aria-hidden="true">·</span>
+          <div class="summary-item"><strong id="record-count">—</strong><span data-i18n="summary.urls"></span></div>
+          <span class="summary-separator" aria-hidden="true">·</span>
+          <div class="summary-item"><strong id="site-count">—</strong><span data-i18n="summary.sites"></span></div>
+        </div>
+      </section>
+
+      <dialog id="cleanup-dialog" class="feature-dialog" aria-labelledby="cleanup-title">
+      <section class="cleanup-panel" aria-labelledby="cleanup-title">
+        <div class="panel-heading">
+          <div class="heading-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+          </div>
+          <div>
+            <h2 id="cleanup-title" data-i18n="cleanup.title"></h2>
+            <p data-i18n="cleanup.settingsHint"></p>
+          </div>
+          <button class="dialog-close" type="button" data-close-dialog="cleanup-dialog" aria-label="Close" data-i18n-aria-label="cleanup.close">×</button>
+        </div>
+        <div class="cleanup-controls">
+          <label class="select-wrap">
+            <span class="sr-only" data-i18n="cleanup.timeRangeLabel"></span>
+            <select id="cleanup-range">
+              <option value="1" data-i18n="time.last24Hours"></option>
+              <option value="7" data-i18n="time.last7Days"></option>
+              <option value="30" selected data-i18n="time.last30Days"></option>
+              <option value="90" data-i18n="time.last90Days"></option>
+              <option value="all" data-i18n="time.allHistory"></option>
+            </select>
+          </label>
+          <label class="keep-option">
+            <input id="keep-latest" type="checkbox" checked>
+            <span class="checkmark" aria-hidden="true"></span>
+            <span data-i18n="cleanup.keepLatest"></span>
+          </label>
+          <label class="keep-option">
+            <input id="cleanup-list-only" type="checkbox" disabled>
+            <span class="checkmark" aria-hidden="true"></span>
+            <span data-i18n="cleanup.listOnly"></span>
+            <span id="cleanup-list-count" class="action-count" aria-label="0" data-i18n-aria-label="cleanup.listRulesCount">0</span>
+          </label>
+          <button id="cleanup-button" class="button button-danger" type="button">
+            <span data-i18n="cleanup.cleanRange"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+        <p class="cleanup-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+          <span data-i18n="cleanup.rangeNote"></span>
+        </p>
+        <div class="status-message dialog-status" role="status" aria-live="polite" hidden></div>
+      </section>
+      </dialog>
+
+      <dialog id="blacklist-dialog" class="feature-dialog blacklist-dialog" aria-labelledby="blacklist-title">
+      <section class="blacklist-panel" aria-labelledby="blacklist-title">
+        <div class="blacklist-heading">
+          <div class="panel-heading">
+            <div class="heading-icon blacklist-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 20 7v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h2 id="blacklist-title" data-i18n="blacklist.title"></h2>
+              <p data-i18n="blacklist.description"></p>
+            </div>
+          </div>
+          <div class="dialog-heading-actions">
+            <button class="dialog-close" type="button" data-close-dialog="blacklist-dialog" aria-label="Close" data-i18n-aria-label="blacklist.close">×</button>
+          </div>
+        </div>
+        <section id="blacklist-view-panel" class="blacklist-mode-panel blacklist-view-panel">
+          <form id="blacklist-add-form" class="rule-add-form">
+            <label class="sr-only" for="blacklist-pattern-input" data-i18n="blacklist.ruleInputLabel"></label>
+            <input id="blacklist-pattern-input" type="text" data-i18n-placeholder="blacklist.patternPlaceholder" autocomplete="off" spellcheck="false">
+            <button class="rule-add-button" type="submit" aria-label="+" title="+" data-i18n-aria-label="blacklist.addRule" data-i18n-title="blacklist.addRule">+</button>
+          </form>
+          <div class="blacklist-list-toolbar">
+            <p class="rule-help"><span data-i18n="blacklist.ruleHelpPrefix"></span><code>*</code><span data-i18n="blacklist.ruleHelpSuffix"></span></p>
+            <button id="edit-blacklist-file" class="text-button file-edit-toggle" type="button" data-i18n="blacklist.editAsText"></button>
+          </div>
+          <label class="rule-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+            <span class="sr-only" data-i18n="blacklist.filterLabel"></span>
+            <input id="blacklist-filter" type="search" data-i18n-placeholder="blacklist.filterPlaceholder" autocomplete="off">
+          </label>
+          <div id="blacklist-list" class="blacklist-chips" aria-live="polite"></div>
+        </section>
+        <section id="blacklist-file-panel" class="blacklist-mode-panel file-mode-panel" hidden>
+          <textarea id="blacklist-file-content" spellcheck="false" aria-label="file" data-i18n-aria-label="blacklist.fileContentLabel" data-i18n-placeholder="blacklist.filePlaceholder"></textarea>
+          <div class="file-mode-actions">
+            <input id="blacklist-file-input" type="file" accept=".txt,text/plain" hidden>
+            <button id="back-to-blacklist-list" class="text-button" type="button" data-i18n="blacklist.backToList"></button>
+            <button id="import-blacklist-file" class="text-button" type="button" data-i18n="blacklist.importFile"></button>
+            <button id="export-blacklist-file" class="text-button" type="button" data-i18n="blacklist.exportFile"></button>
+            <button id="save-blacklist-file" class="button button-blacklist" type="button" data-i18n="blacklist.applyRules"></button>
+          </div>
+          <p class="rule-help"><span data-i18n="blacklist.fileHelpPrefix"></span><code>#</code><span data-i18n="blacklist.fileHelpSuffix"></span></p>
+        </section>
+        <div class="status-message dialog-status" role="status" aria-live="polite" hidden></div>
+      </section>
+      </dialog>
+
+      <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-message">
+        <p id="confirm-message" class="confirm-message"></p>
+        <div class="confirm-options">
+          <label id="confirm-time-range-option" class="confirm-option" hidden>
+            <span data-i18n="cleanup.timeRangeLabel"></span>
+            <span class="select-wrap confirm-time-wrap">
+              <span class="sr-only" data-i18n="cleanup.timeRangeLabel"></span>
+              <select id="confirm-time-range">
+                <option value="1" data-i18n="time.last24Hours"></option>
+                <option value="7" data-i18n="time.last7Days"></option>
+                <option value="30" data-i18n="time.last30Days"></option>
+                <option value="90" data-i18n="time.last90Days"></option>
+                <option value="all" selected data-i18n="time.allHistory"></option>
+              </select>
+            </span>
+          </label>
+          <label id="confirm-keep-latest-option" class="confirm-option keep-option" hidden>
+            <input id="confirm-keep-latest" type="checkbox" checked>
+            <span class="checkmark" aria-hidden="true"></span>
+            <span data-i18n="history.keepLatestPerSite"></span>
+          </label>
+        </div>
+        <div class="confirm-actions">
+          <button id="confirm-cancel" class="confirm-cancel" type="button" data-i18n="common.cancel"></button>
+          <button id="confirm-ok" class="confirm-ok" type="button" data-i18n="common.confirm"></button>
+        </div>
+      </dialog>
+
+      <section class="history-section" aria-labelledby="history-title">
+        <div class="history-heading">
+          <div>
+            <p class="eyebrow">HISTORY</p>
+            <h2 id="history-title" data-i18n="history.title"></h2>
+          </div>
+        </div>
+        <div class="filters">
+          <div class="history-view-switch" role="group" aria-label="view" data-i18n-aria-label="history.viewLabel">
+            <button id="history-view-groups" type="button" aria-pressed="true" data-i18n="history.viewGroups"></button>
+            <button id="history-view-websites" type="button" aria-pressed="false" data-i18n="history.viewWebsites"></button>
+          </div>
+          <label class="select-wrap">
+            <span class="sr-only" data-i18n="history.pageSizeLabel"></span>
+            <select id="page-size">
+              <option value="10" data-i18n="history.pageSize10"></option>
+              <option value="20" selected data-i18n="history.pageSize20"></option>
+              <option value="50" data-i18n="history.pageSize50"></option>
+              <option value="100" data-i18n="history.pageSize100"></option>
+              <option value="custom" data-i18n="history.pageSizeCustom"></option>
+            </select>
+          </label>
+          <label id="custom-page-size-control" class="custom-page-size-control" hidden>
+            <span class="sr-only" data-i18n="history.pageSizeCustomLabel"></span>
+            <input id="custom-page-size" type="number" min="1" max="500" step="1" value="20" aria-label="20" data-i18n-aria-label="history.pageSizeCustomLabel">
+          </label>
+          <label class="keep-option detail-option">
+            <input id="show-details" type="checkbox">
+            <span class="checkmark" aria-hidden="true"></span>
+            <span data-i18n="history.details"></span>
+          </label>
+          <label class="select-wrap">
+            <span class="sr-only" data-i18n="history.columnsLabel"></span>
+            <select id="columns-per-row">
+              <option value="1" selected data-i18n="history.columns1"></option>
+              <option value="2" data-i18n="history.columns2"></option>
+              <option value="3" data-i18n="history.columns3"></option>
+              <option value="4" data-i18n="history.columns4"></option>
+              <option value="5" data-i18n="history.columns5"></option>
+            </select>
+          </label>
+          <label class="select-wrap group-rows-wrap">
+            <span class="sr-only" data-i18n="history.groupRowsLabel"></span>
+            <select id="group-rows">
+              <option value="3" selected data-i18n="history.rows3"></option>
+              <option value="5" data-i18n="history.rows5"></option>
+              <option value="all" data-i18n="history.rowsAll"></option>
+            </select>
+          </label>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+            <span class="sr-only" data-i18n="history.searchLabel"></span>
+            <input id="search-input" type="search" data-i18n-placeholder="history.searchPlaceholder" autocomplete="off">
+            <button id="refresh-button" class="search-refresh" type="button" aria-label="refresh" title="refresh" data-i18n-aria-label="history.refresh" data-i18n-title="history.refresh">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.9 9a7 7 0 0 1 11.6-2L20 12M4 17v-5h5m10.1 3a7 7 0 0 1-11.6 2L4 12"/></svg>
+            </button>
+          </label>
+          <label class="select-wrap view-range-wrap">
+            <span class="sr-only" data-i18n="history.timeRangeLabel"></span>
+            <select id="view-range">
+              <option value="all" data-i18n="time.allHistory"></option>
+              <option value="1" data-i18n="time.today"></option>
+              <option value="7" data-i18n="time.last7Days"></option>
+              <option value="30" data-i18n="time.last30Days"></option>
+              <option value="90" data-i18n="time.last90Days"></option>
+            </select>
+          </label>
+        </div>
+        <section id="site-group-editor" class="site-group-editor" hidden>
+          <div class="site-group-editor-heading">
+            <strong id="site-group-editor-title" data-i18n="groups.create"></strong>
+            <div class="site-group-editor-actions">
+              <button id="cancel-site-group-edit" class="text-button" type="button" data-i18n="common.cancel"></button>
+              <button id="save-site-group" class="button button-group-create" type="submit" form="site-group-form" data-i18n="common.confirm"></button>
+            </div>
+          </div>
+          <form id="site-group-form" class="site-group-form">
+            <label class="site-group-alias-field">
+              <span data-i18n="groups.aliasLabel"></span>
+              <input id="site-group-alias" type="text" maxlength="60" data-i18n-placeholder="groups.aliasPlaceholder" required>
+            </label>
+            <div class="site-group-color-field">
+              <span data-i18n="groups.colorLabel"></span>
+              <div id="site-group-color-options" class="site-group-color-options" role="group" aria-label="colors" data-i18n-aria-label="groups.recommendedColors"></div>
+              <label class="site-group-color-custom">
+                <span data-i18n="groups.customColorLabel"></span>
+                <input id="site-group-custom-color" type="color" aria-label="custom" data-i18n-aria-label="groups.customColorInput" value="#4f7f58">
+              </label>
+            </div>
+            <section class="site-group-rules-field" aria-labelledby="site-group-rules-title">
+              <div class="site-group-rules-heading">
+                <strong id="site-group-rules-title" data-i18n="groups.rulesTitle"></strong>
+                <button id="copy-site-group-rules" class="text-button" type="button" disabled data-i18n="groups.copyRules"></button>
+              </div>
+              <div id="site-group-rule-list" class="site-group-rule-list" aria-live="polite"></div>
+              <div class="site-group-rule-composer">
+                <input id="site-group-rule-input" type="text" aria-label="rule" data-i18n-aria-label="groups.ruleInputLabel" data-i18n-placeholder="groups.ruleInputPlaceholder" autocomplete="off" spellcheck="false">
+                <button id="add-site-group-rule" class="rule-add-button" type="button" aria-label="+" title="+" data-i18n-aria-label="groups.addRule" data-i18n-title="groups.addRule">+</button>
+                <button id="cancel-site-group-rule-edit" class="text-button site-group-rule-cancel" type="button" hidden data-i18n="groups.cancelRuleEdit"></button>
+              </div>
+            </section>
+          </form>
+          <p class="rule-help group-rule-help" data-i18n="groups.rulesHelp"></p>
+        </section>
+        <div id="status-message" class="status-message" role="status" aria-live="polite" hidden></div>
+        <div id="groups" class="groups" aria-live="polite"></div>
+        <div class="bottom-bar">
+          <div id="selection-bar" class="selection-bar" hidden>
+            <span id="selection-count" aria-live="polite"></span>
+            <button id="selection-select-all" class="text-button" type="button"></button>
+            <button id="selection-merge" class="text-button" type="button" data-group-only data-i18n="selection.mergeGroups"></button>
+            <button id="selection-delete-groups" class="text-button selection-danger" type="button" data-group-only data-i18n="selection.deleteGroups"></button>
+            <button id="selection-clean-groups" class="text-button selection-danger" type="button" data-group-only data-i18n="selection.cleanGroups"></button>
+            <button id="selection-add-groups-list" class="text-button" type="button" data-group-only data-i18n="selection.addToList"></button>
+            <button id="selection-clean" class="text-button selection-danger" type="button" data-site-only data-i18n="selection.cleanSites"></button>
+            <button id="selection-add-list" class="text-button" type="button" data-site-only data-i18n="selection.addToList"></button>
+            <button id="selection-quick-group" class="text-button" type="button" data-site-only data-i18n="selection.quickGroup"></button>
+            <div class="selection-join-wrap" data-site-only>
+              <button id="selection-join" class="text-button" type="button" aria-haspopup="true" aria-expanded="false" data-i18n="selection.joinGroup"></button>
+              <div id="selection-group-picker" class="site-actions-menu selection-group-picker" hidden></div>
+            </div>
+          </div>
+          <div id="pagination-bottom" class="pagination" aria-label="pagination" data-i18n-aria-label="history.paginationLabel"></div>
+        </div>
+      </section>
+      <footer class="footer" data-i18n="history.privacyNote"></footer>
+    </main>
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>

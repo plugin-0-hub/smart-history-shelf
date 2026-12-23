@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart History Shelf</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup-header">
+        <div class="brand">
+          <img src="icons/icon-48.png" alt="">
+          <div>
+            <strong>Smart History Shelf</strong>
+            <span data-i18n="popup.subtitle"></span>
+          </div>
+        </div>
+        <label class="select-wrap language-switch">
+          <span class="sr-only" data-i18n="common.language"></span>
+          <select id="language-select" aria-label="Language" data-i18n-aria-label="common.language">
+            <option value="zh-CN" data-i18n="language.zh"></option>
+            <option value="en" data-i18n="language.en"></option>
+          </select>
+        </label>
+      </header>
+
+      <section class="quick-card" aria-labelledby="popup-title">
+        <div class="card-heading">
+          <h1 id="popup-title" data-i18n="cleanup.title"></h1>
+          <span class="eyebrow">QUICK ACTION</span>
+        </div>
+        <div class="cleanup-row">
+          <label class="select-wrap cleanup-range-wrap">
+            <span class="sr-only" data-i18n="cleanup.timeRangeLabel"></span>
+            <select id="cleanup-range">
+            <option value="1" data-i18n="time.last24Hours"></option>
+            <option value="7" data-i18n="time.last7Days"></option>
+            <option value="30" selected data-i18n="time.last30Days"></option>
+            <option value="90" data-i18n="time.last90Days"></option>
+            <option value="all" data-i18n="time.allHistory"></option>
+          </select>
+          </label>
+          <button id="cleanup-button" class="clean-button" type="button" title="clean" data-i18n-title="cleanup.warning" data-i18n="cleanup.cleanRange"></button>
+        </div>
+        <div class="cleanup-options">
+          <label class="keep-option cleanup-list-option">
+            <input id="cleanup-list-only" type="checkbox" disabled>
+            <span class="checkmark" aria-hidden="true"></span>
+            <span data-i18n="cleanup.listOnly"></span>
+            <span id="blacklist-count" class="list-count" aria-label="0" data-i18n-aria-label="cleanup.listRulesCount">0</span>
+          </label>
+          <label class="keep-option">
+            <input id="keep-latest" type="checkbox" checked>
+            <span class="checkmark" aria-hidden="true"></span>
+            <span data-i18n="cleanup.keepLatest"></span>
+          </label>
+        </div>
+        <div id="status-message" class="status-message" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <section class="recent-sites-section" aria-labelledby="recent-sites-title">
+        <div class="recent-sites-heading">
+          <h2 id="recent-sites-title" data-i18n="popup.recentTitle"></h2>
+          <span data-i18n="popup.siteLimit"></span>
+        </div>
+        <div id="recent-sites" class="recent-sites" aria-live="polite">
+          <p class="recent-sites-empty" data-i18n="popup.loadingSites"></p>
+        </div>
+      </section>
+
+      <a id="open-dashboard" class="more-link" href="dashboard.html" target="_blank">
+        <span data-i18n="popup.moreLink"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+
+      <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-message">
+        <p id="confirm-message" class="confirm-message"></p>
+        <div class="confirm-options">
+          <label id="confirm-time-range-option" class="confirm-option" hidden>
+            <span data-i18n="cleanup.timeRangeLabel"></span>
+            <span class="select-wrap confirm-time-wrap">
+              <span class="sr-only" data-i18n="cleanup.timeRangeLabel"></span>
+              <select id="confirm-time-range">
+                <option value="1" data-i18n="time.last24Hours"></option>
+                <option value="7" data-i18n="time.last7Days"></option>
+                <option value="30" data-i18n="time.last30Days"></option>
+                <option value="90" data-i18n="time.last90Days"></option>
+                <option value="all" selected data-i18n="time.allHistory"></option>
+              </select>
+            </span>
+          </label>
+          <label id="confirm-keep-latest-option" class="confirm-option keep-option" hidden>
+            <input id="confirm-keep-latest" type="checkbox" checked>
+            <span class="checkmark" aria-hidden="true"></span>
+            <span data-i18n="history.keepLatestPerSite"></span>
+          </label>
+        </div>
+        <div class="confirm-actions">
+          <button id="confirm-cancel" class="confirm-cancel" type="button" data-i18n="common.cancel"></button>
+          <button id="confirm-ok" class="confirm-ok" type="button" data-i18n="common.confirm"></button>
+        </div>
+      </dialog>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
